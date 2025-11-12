@@ -1,5 +1,6 @@
 framework:
     cache:
+        app: cache.adapter.tag_aware
         # Unique name of your app: used to compute stable namespaces for cache keys.
         #prefix_seed: your_vendor_name/app_name
 
@@ -15,5 +16,11 @@ framework:
         #app: cache.adapter.apcu
 
         # Namespaced pools use the above "app" backend by default
-        #pools:
-            #my.dedicated.cache: null
+        pools:
+            doctrine.result_cache_pool:
+                adapter: cache.adapter.filesystem
+            doctrine.query_cache_pool:
+                adapter: cache.adapter.filesystem
+            cache.app.taggable:
+                adapter: cache.adapter.filesystem
+                tags: true
